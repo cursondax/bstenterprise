@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1032, initial-scale=1.0">
+<title>LCARS iPad Pro — Enterprise 1701-D</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* iPad Pro 13” M4 — 1032 × 1376 CSS px (2064×2752 @2x) */
+body {
+width: 1032px;
+height: 1376px;
+background: #000;
+overflow: hidden;
+font-family: ‘Orbitron’, ‘Share Tech Mono’, monospace;
+position: relative;
+}
+
+/* ─── LCARS Farbpalette (authentisch TNG) ─── */
+:root {
+–lcars-gold:    #FFCC66;
+–lcars-orange:  #FF9933;
+–lcars-peach:   #FF6633;
+–lcars-violet:  #9999CC;
+–lcars-lilac:   #CC99CC;
+–lcars-lavend:  #9966CC;
+–lcars-blue:    #6699FF;
+–lcars-tan:     #FFCC99;
+–lcars-black:   #000000;
+–lcars-dark:    #0A0A0F;
+–text-light:    #FFE8C0;
+}
+
+/* ══════════════════════════════════════════
+LINKE SIDEBAR — klassische LCARS-Leiste
+══════════════════════════════════════════ */
+.sidebar-left {
+position: absolute;
+left: 0; top: 0;
+width: 120px;
+height: 100%;
+display: flex;
+flex-direction: column;
+gap: 0;
+}
+
+/* Großer Eck-Bogen oben links */
+.corner-tl {
+width: 120px;
+height: 160px;
+background: var(–lcars-violet);
+border-radius: 0 0 0 80px / 0 0 0 80px;
+position: relative;
+flex-shrink: 0;
+}
+.corner-tl::after {
+content: ‘’;
+position: absolute;
+bottom: 0; right: 0;
+width: 80px; height: 80px;
+background: var(–lcars-black);
+border-radius: 80px 0 0 0;
+}
+
+/* Schmaler Trenner */
+.sidebar-gap { height: 8px; background: var(–lcars-black); flex-shrink: 0; }
+
+/* Pill-Blöcke in der linken Leiste */
+.pill {
+flex-shrink: 0;
+border-radius: 0 30px 30px 0;
+display: flex;
+align-items: center;
+justify-content: flex-end;
+padding-right: 14px;
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 1.5px;
+color: #000;
+text-transform: uppercase;
+}
+.pill-orange  { background: var(–lcars-orange); }
+.pill-gold    { background: var(–lcars-gold); }
+.pill-peach   { background: var(–lcars-peach); }
+.pill-lilac   { background: var(–lcars-lilac); }
+.pill-tan     { background: var(–lcars-tan); }
+.pill-lavend  { background: var(–lcars-lavend); color: #fff; }
+
+/* Großer Eck-Bogen unten links */
+.corner-bl {
+width: 120px;
+height: 160px;
+background: var(–lcars-orange);
+border-radius: 0 80px 0 0 / 0 80px 0 0;
+position: relative;
+flex-shrink: 0;
+margin-top: auto;
+}
+.corner-bl::after {
+content: ‘’;
+position: absolute;
+top: 0; right: 0;
+width: 80px; height: 80px;
+background: var(–lcars-black);
+border-radius: 0 0 80px 0;
+}
+
+/* ══════════════════════════════════════════
+RECHTE SIDEBAR
+══════════════════════════════════════════ */
+.sidebar-right {
+position: absolute;
+right: 0; top: 0;
+width: 80px;
+height: 100%;
+display: flex;
+flex-direction: column;
+}
+
+.corner-tr {
+width: 80px;
+height: 120px;
+background: var(–lcars-gold);
+border-radius: 0 0 80px 0 / 0 0 80px 0;
+position: relative;
+flex-shrink: 0;
+}
+.corner-tr::after {
+content: ‘’;
+position: absolute;
+bottom: 0; left: 0;
+width: 60px; height: 60px;
+background: var(–lcars-black);
+border-radius: 0 0 0 60px;
+}
+
+.right-pills {
+flex: 1;
+display: flex;
+flex-direction: column;
+gap: 6px;
+padding: 8px 0;
+}
+.rpill {
+width: 80px;
+border-radius: 30px 0 0 30px;
+flex-shrink: 0;
+}
+.rpill-orange { background: var(–lcars-orange); }
+.rpill-lilac  { background: var(–lcars-lilac); }
+.rpill-gold   { background: var(–lcars-gold); }
+.rpill-peach  { background: var(–lcars-peach); }
+.rpill-tan    { background: var(–lcars-tan); }
+
+.corner-br {
+width: 80px;
+height: 120px;
+background: var(–lcars-lilac);
+border-radius: 80px 0 0 0 / 80px 0 0 0;
+position: relative;
+flex-shrink: 0;
+}
+.corner-br::after {
+content: ‘’;
+position: absolute;
+top: 0; left: 0;
+width: 60px; height: 60px;
+background: var(–lcars-black);
+border-radius: 0 0 60px 0;
+}
+
+/* ══════════════════════════════════════════
+OBERE LEISTE
+══════════════════════════════════════════ */
+.header-bar {
+position: absolute;
+left: 120px; top: 0;
+right: 80px;
+height: 52px;
+background: var(–lcars-violet);
+display: flex;
+align-items: center;
+padding: 0 24px;
+gap: 20px;
+}
+.header-bar .title {
+font-size: 22px;
+font-weight: 900;
+color: #000;
+letter-spacing: 4px;
+text-transform: uppercase;
+}
+.header-bar .subtitle {
+font-size: 11px;
+color: #33334A;
+letter-spacing: 3px;
+margin-left: auto;
+}
+
+/* ══════════════════════════════════════════
+UNTERE LEISTE
+══════════════════════════════════════════ */
+.footer-bar {
+position: absolute;
+left: 120px; bottom: 0;
+right: 80px;
+height: 44px;
+background: var(–lcars-gold);
+display: flex;
+align-items: center;
+padding: 0 24px;
+gap: 32px;
+}
+.footer-bar span {
+font-size: 10px;
+font-weight: 700;
+color: #000;
+letter-spacing: 2.5px;
+text-transform: uppercase;
+}
+.footer-bar .stardate {
+margin-left: auto;
+font-size: 13px;
+letter-spacing: 2px;
+}
+
+/* ══════════════════════════════════════════
+HAUPT-INHALTSBEREICH
+══════════════════════════════════════════ */
+.main-area {
+position: absolute;
+left: 128px; top: 60px;
+right: 88px;  bottom: 52px;
+display: grid;
+grid-template-columns: 1fr 20px 1fr;
+grid-template-rows: auto 16px 1fr 16px auto;
+gap: 0;
+}
+
+/* ─── APP-WIDGET-BEREICH OBEN LINKS ─── */
+.widget-top-left {
+grid-column: 1; grid-row: 1;
+background: rgba(153,153,204,0.08);
+border: 2px solid var(–lcars-violet);
+border-radius: 8px 0 0 8px;
+position: relative;
+overflow: hidden;
+aspect-ratio: 1 / 1;
+max-height: 380px;
+}
+.widget-top-left .widget-label {
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 28px;
+background: var(–lcars-violet);
+display: flex;
+align-items: center;
+padding: 0 12px;
+font-size: 9px;
+font-weight: 700;
+color: #000;
+letter-spacing: 2px;
+text-transform: uppercase;
+}
+.widget-top-left .widget-label::after {
+content: ‘APP · WIDGET’;
+margin-left: auto;
+opacity: 0.6;
+}
+.widget-top-left .widget-inner {
+position: absolute;
+top: 28px; left: 0; right: 0; bottom: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-direction: column;
+gap: 8px;
+color: var(–lcars-violet);
+opacity: 0.35;
+font-size: 10px;
+letter-spacing: 1.5px;
+}
+.widget-icon-big {
+width: 60px; height: 60px;
+border: 2px solid currentColor;
+border-radius: 14px;
+display: flex; align-items: center; justify-content: center;
+font-size: 28px;
+}
+
+/* ─── TRENNSTEG MITTE ─── */
+.divider-v {
+grid-column: 2; grid-row: 1 / span 5;
+background: var(–lcars-violet);
+width: 4px;
+margin: 0 8px;
+border-radius: 2px;
+}
+
+/* ─── APP-WIDGET-BEREICH OBEN RECHTS ─── */
+.widget-top-right {
+grid-column: 3; grid-row: 1;
+background: rgba(255,204,102,0.06);
+border: 2px solid var(–lcars-gold);
+border-radius: 0 8px 8px 0;
+position: relative;
+overflow: hidden;
+aspect-ratio: 1 / 1;
+max-height: 380px;
+}
+.widget-top-right .widget-label {
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 28px;
+background: var(–lcars-gold);
+display: flex;
+align-items: center;
+padding: 0 12px;
+font-size: 9px;
+font-weight: 700;
+color: #000;
+letter-spacing: 2px;
+text-transform: uppercase;
+}
+.widget-top-right .widget-label::after {
+content: ‘APP · WIDGET’;
+margin-left: auto;
+opacity: 0.6;
+}
+.widget-top-right .widget-inner {
+position: absolute;
+top: 28px; left: 0; right: 0; bottom: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-direction: column;
+gap: 8px;
+color: var(–lcars-gold);
+opacity: 0.35;
+font-size: 10px;
+letter-spacing: 1.5px;
+}
+
+/* ─── SCHIFFSGRAFIK & SYSTEME (untere Hälfte) ─── */
+.ship-area {
+grid-column: 1 / span 3;
+grid-row: 3;
+position: relative;
+display: flex;
+align-items: center;
+justify-content: center;
+overflow: hidden;
+}
+
+/* Raster-Hintergrund im LCARS-Stil */
+.grid-bg {
+position: absolute;
+inset: 0;
+background-image:
+linear-gradient(rgba(153,153,204,0.06) 1px, transparent 1px),
+linear-gradient(90deg, rgba(153,153,204,0.06) 1px, transparent 1px);
+background-size: 40px 40px;
+}
+
+/* Enterprise SVG Silhouette */
+.enterprise-wrap {
+position: relative;
+z-index: 2;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 16px;
+}
+.enterprise-svg {
+width: 420px;
+opacity: 0.7;
+filter: drop-shadow(0 0 18px var(–lcars-violet)) drop-shadow(0 0 40px rgba(153,153,204,0.3));
+animation: pulse-ship 4s ease-in-out infinite;
+}
+@keyframes pulse-ship {
+0%, 100% { opacity: 0.65; filter: drop-shadow(0 0 16px var(–lcars-violet)); }
+50% { opacity: 0.85; filter: drop-shadow(0 0 28px var(–lcars-lilac)) drop-shadow(0 0 55px rgba(153,153,204,0.5)); }
+}
+
+.hull-id {
+font-size: 13px;
+font-weight: 700;
+color: var(–lcars-violet);
+letter-spacing: 6px;
+text-transform: uppercase;
+text-align: center;
+animation: blink-slow 3s step-end infinite;
+}
+@keyframes blink-slow {
+0%, 90% { opacity: 1; }
+91%, 99% { opacity: 0; }
+100% { opacity: 1; }
+}
+
+/* ─── SYSTEMPANEL UNTEN ─── */
+.sys-panel {
+grid-column: 1 / span 3;
+grid-row: 5;
+display: grid;
+grid-template-columns: repeat(5, 1fr);
+gap: 8px;
+padding-top: 12px;
+}
+.sys-block {
+background: rgba(0,0,0,0.6);
+border-top: 3px solid var(–lcars-orange);
+padding: 6px 10px 8px;
+position: relative;
+}
+.sys-block:nth-child(2) { border-color: var(–lcars-gold); }
+.sys-block:nth-child(3) { border-color: var(–lcars-violet); }
+.sys-block:nth-child(4) { border-color: var(–lcars-lilac); }
+.sys-block:nth-child(5) { border-color: var(–lcars-peach); }
+.sys-name {
+font-size: 8px;
+font-weight: 700;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(–lcars-tan);
+margin-bottom: 5px;
+}
+.sys-bar-wrap {
+display: flex;
+flex-direction: column;
+gap: 3px;
+}
+.sys-bar {
+height: 5px;
+border-radius: 3px;
+position: relative;
+overflow: hidden;
+}
+.sys-bar::after {
+content: ‘’;
+position: absolute;
+left: 0; top: 0; bottom: 0;
+border-radius: 3px;
+animation: bar-anim 2s ease-in-out infinite alternate;
+}
+.bar-orange { background: rgba(255,153,51,0.2); }
+.bar-orange::after { background: var(–lcars-orange); width: 92%; }
+.bar-gold   { background: rgba(255,204,102,0.2); }
+.bar-gold::after   { background: var(–lcars-gold); width: 78%; animation-delay: .3s; }
+.bar-violet { background: rgba(153,153,204,0.2); }
+.bar-violet::after { background: var(–lcars-violet); width: 65%; animation-delay: .6s; }
+.bar-lilac  { background: rgba(204,153,204,0.2); }
+.bar-lilac::after  { background: var(–lcars-lilac); width: 88%; animation-delay: .1s; }
+.bar-peach  { background: rgba(255,102,51,0.2); }
+.bar-peach::after  { background: var(–lcars-peach); width: 55%; animation-delay: .9s; }
+@keyframes bar-anim {
+from { opacity: 0.7; }
+to   { opacity: 1.0; }
+}
+.sys-val {
+font-size: 9px;
+color: var(–lcars-gold);
+letter-spacing: 1px;
+margin-top: 4px;
+text-align: right;
+}
+
+/* ─── DATEN-READOUTS rechts der Widgetzeile ─── */
+.readout-strip {
+position: absolute;
+left: 128px; top: 60px;
+right: 88px;
+height: 52px; /* Zwischen Header und Widgets */
+display: flex;
+align-items: center;
+gap: 20px;
+padding: 0 8px;
+}
+.readout-item {
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+gap: 2px;
+}
+.readout-item .label {
+font-size: 8px;
+color: var(–lcars-violet);
+letter-spacing: 2px;
+text-transform: uppercase;
+}
+.readout-item .val {
+font-size: 14px;
+font-weight: 700;
+color: var(–lcars-gold);
+letter-spacing: 1px;
+}
+
+/* ─── Horizontale Trennlinien ─── */
+.hline {
+position: absolute;
+left: 128px; right: 88px;
+height: 3px;
+background: linear-gradient(90deg, var(–lcars-violet), var(–lcars-gold), var(–lcars-orange));
+opacity: 0.4;
+border-radius: 2px;
+}
+.hline-top    { top: 110px; }
+.hline-mid    { top: 510px; }
+.hline-bottom { bottom: 96px; }
+
+/* ─── Scan-Linie Effekt ─── */
+.scanline {
+position: absolute;
+left: 0; right: 0;
+height: 2px;
+background: linear-gradient(90deg, transparent, rgba(153,153,204,0.4), transparent);
+animation: scan 6s linear infinite;
+pointer-events: none;
+z-index: 10;
+}
+@keyframes scan {
+0%   { top: 0; opacity: 1; }
+95%  { top: 100%; opacity: 0.3; }
+100% { top: 0; opacity: 0; }
+}
+
+/* ─── Zarge für Widgets (klare iOS-kompatible Rahmen) ─── */
+.widget-zone-label {
+position: absolute;
+font-size: 8px;
+letter-spacing: 3px;
+font-weight: 700;
+text-transform: uppercase;
+opacity: 0.5;
+}
+.wzl-left  { bottom: -16px; left: 0; color: var(–lcars-violet); }
+.wzl-right { bottom: -16px; left: 0; color: var(–lcars-gold); }
+
+/* Pulsierender Dot */
+.pulse-dot {
+display: inline-block;
+width: 8px; height: 8px;
+border-radius: 50%;
+background: var(–lcars-orange);
+animation: dot-pulse 1.4s ease-in-out infinite;
+}
+@keyframes dot-pulse {
+0%, 100% { opacity: 1; transform: scale(1); }
+50% { opacity: 0.3; transform: scale(0.7); }
+}
+
+/* Starfield */
+.stars {
+position: absolute;
+inset: 0;
+pointer-events: none;
+overflow: hidden;
+z-index: 0;
+}
+.star {
+position: absolute;
+background: #fff;
+border-radius: 50%;
+animation: twinkle var(–dur, 3s) ease-in-out infinite;
+}
+@keyframes twinkle {
+0%, 100% { opacity: var(–op1, 0.8); }
+50% { opacity: var(–op2, 0.2); }
+}
+</style>
+
+</head>
+<body>
+
+<!-- Scan-Linie -->
+
+<div class="scanline"></div>
+
+<!-- Sternenhintergrund -->
+
+<div class="stars" id="stars"></div>
+
+<!-- Horizontale Trennlinien -->
+
+<div class="hline hline-top"></div>
+<div class="hline hline-mid"></div>
+<div class="hline hline-bottom"></div>
+
+<!-- ═══ LINKE SIDEBAR ═══ -->
+
+<div class="sidebar-left">
+  <div class="corner-tl"></div>
+  <div class="sidebar-gap"></div>
+  <div class="pill pill-orange" style="height:48px">WARP</div>
+  <div class="sidebar-gap"></div>
+  <div class="pill pill-gold" style="height:36px">NAV</div>
+  <div class="sidebar-gap"></div>
+  <div class="pill pill-lilac" style="height:56px">SHLD</div>
+  <div class="sidebar-gap"></div>
+  <div class="pill pill-tan" style="height:36px">COM</div>
+  <div class="sidebar-gap"></div>
+  <div class="pill pill-peach" style="height:48px">SCI</div>
+  <div class="sidebar-gap"></div>
+  <div class="pill pill-lavend" style="height:36px">TAC</div>
+  <div class="sidebar-gap"></div>
+  <div class="pill pill-orange" style="height:52px">ENG</div>
+  <div class="sidebar-gap"></div>
+  <div class="pill pill-gold" style="height:36px">MED</div>
+  <div class="sidebar-gap"></div>
+  <div class="pill pill-lilac" style="height:44px">OPS</div>
+  <div class="sidebar-gap"></div>
+  <div class="pill pill-tan" style="height:36px">ENV</div>
+  <div class="sidebar-gap"></div>
+  <div class="pill pill-orange" style="height:40px">SEC</div>
+  <div class="sidebar-gap"></div>
+  <div class="corner-bl"></div>
+</div>
+
+<!-- ═══ RECHTE SIDEBAR ═══ -->
+
+<div class="sidebar-right">
+  <div class="corner-tr"></div>
+  <div class="right-pills">
+    <div class="rpill rpill-orange" style="height:44px"></div>
+    <div class="rpill rpill-lilac"  style="height:32px"></div>
+    <div class="rpill rpill-gold"   style="height:48px"></div>
+    <div class="rpill rpill-peach"  style="height:32px"></div>
+    <div class="rpill rpill-tan"    style="height:56px"></div>
+    <div class="rpill rpill-orange" style="height:36px"></div>
+    <div class="rpill rpill-lilac"  style="height:44px"></div>
+    <div class="rpill rpill-gold"   style="height:32px"></div>
+    <div class="rpill rpill-peach"  style="height:48px"></div>
+    <div class="rpill rpill-tan"    style="height:36px"></div>
+    <div class="rpill rpill-orange" style="height:40px"></div>
+    <div class="rpill rpill-lilac"  style="height:32px"></div>
+    <div class="rpill rpill-gold"   style="height:52px"></div>
+  </div>
+  <div class="corner-br"></div>
+</div>
+
+<!-- ═══ OBERE LEISTE ═══ -->
+
+<div class="header-bar">
+  <span class="title">U.S.S. Enterprise</span>
+  <span style="font-size:11px;color:#33334A;letter-spacing:2px">NCC · 1701 · D</span>
+  <span class="subtitle"><span class="pulse-dot"></span> LCARS 47.3 · ONLINE</span>
+</div>
+
+<!-- ═══ UNTERE LEISTE ═══ -->
+
+<div class="footer-bar">
+  <span>STARFLEET · PERSONAL ACCESS</span>
+  <span>DECK 1 · BRIDGE</span>
+  <span class="stardate">STARDATE <span id="stardate"></span></span>
+</div>
+
+<!-- ═══ HAUPTBEREICH ═══ -->
+
+<div class="main-area">
+
+  <!-- ╔══════════════════════════════╗
+       ║  WIDGET-ZONE: OBEN LINKS    ║
+       ║  → hier landen deine Apps  ║
+       ╚══════════════════════════════╝ -->
+
+  <div class="widget-top-left">
+    <div class="widget-label">PRIMÄR-KONSOLE — <span style="margin-left:4px">SEKTOR A</span></div>
+    <div class="widget-inner">
+      <div class="widget-icon-big">⊞</div>
+      <span>APP · WIDGET</span>
+      <span style="font-size:9px;opacity:0.7;letter-spacing:1px">1 × QUADRANT</span>
+    </div>
+    <!-- Ecken-Ornamente -->
+    <svg style="position:absolute;bottom:8px;right:8px;opacity:.2" width="32" height="32" viewBox="0 0 32 32">
+      <polyline points="32,0 32,32 0,32" fill="none" stroke="#9999CC" stroke-width="2"/>
+    </svg>
+    <div class="widget-zone-label wzl-left">WIDGET ZONE A</div>
+  </div>
+
+  <!-- Vertikaler Divider -->
+
+  <div class="divider-v"></div>
+
+  <!-- ╔══════════════════════════════╗
+       ║  WIDGET-ZONE: OBEN RECHTS   ║
+       ║  → hier landen deine Apps  ║
+       ╚══════════════════════════════╝ -->
+
+  <div class="widget-top-right">
+    <div class="widget-label">SEKUNDÄR-KONSOLE — <span style="margin-left:4px">SEKTOR B</span></div>
+    <div class="widget-inner">
+      <div class="widget-icon-big" style="color:var(--lcars-gold)">⊞</div>
+      <span>APP · WIDGET</span>
+      <span style="font-size:9px;opacity:0.7;letter-spacing:1px">1 × QUADRANT</span>
+    </div>
+    <svg style="position:absolute;bottom:8px;left:8px;opacity:.2" width="32" height="32" viewBox="0 0 32 32">
+      <polyline points="0,0 0,32 32,32" fill="none" stroke="#FFCC66" stroke-width="2"/>
+    </svg>
+    <div class="widget-zone-label wzl-right">WIDGET ZONE B</div>
+  </div>
+
+  <!-- Schiffsgrafik Mitte -->
+
+  <div class="ship-area">
+    <div class="grid-bg"></div>
+    <div class="enterprise-wrap">
+      <!-- Enterprise 1701-D SVG Silhouette (von oben) -->
+      <svg class="enterprise-svg" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- Hauptsaucer -->
+        <ellipse cx="210" cy="90" rx="95" ry="80" fill="none" stroke="#9999CC" stroke-width="2.5"/>
+        <ellipse cx="210" cy="90" rx="75" ry="63" fill="none" stroke="#9999CC" stroke-width="1" opacity=".4"/>
+        <ellipse cx="210" cy="90" rx="45" ry="38" fill="none" stroke="#FFCC66" stroke-width="1" opacity=".3"/>
+        <circle cx="210" cy="90" r="8" fill="none" stroke="#FF9933" stroke-width="2"/>
+        <!-- Sekundärer Rumpf (nach hinten) -->
+        <path d="M175,158 Q210,145 245,158 L250,200 Q210,215 170,200 Z" fill="none" stroke="#9999CC" stroke-width="2"/>
+        <!-- Verbindungsstrebe -->
+        <rect x="205" y="168" width="10" height="22" rx="2" fill="none" stroke="#FFCC66" stroke-width="1.5"/>
+        <!-- Warp-Gondeln -->
+        <path d="M100,165 Q90,145 85,125 Q80,115 88,110 Q95,108 108,118 Q118,128 120,148 Z" fill="none" stroke="#FF9933" stroke-width="2"/>
+        <path d="M320,165 Q330,145 335,125 Q340,115 332,110 Q325,108 312,118 Q302,128 300,148 Z" fill="none" stroke="#FF9933" stroke-width="2"/>
+        <!-- Gondel-Stützen -->
+        <line x1="160" y1="145" x2="108" y2="130" stroke="#9966CC" stroke-width="2"/>
+        <line x1="260" y1="145" x2="312" y2="130" stroke="#9966CC" stroke-width="2"/>
+        <!-- Navigationslichter -->
+        <circle cx="210" cy="15" r="3" fill="#FFCC66" opacity=".8">
+          <animate attributeName="opacity" values="0.8;0.2;0.8" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="88" cy="138" r="3" fill="#FF6633" opacity=".8">
+          <animate attributeName="opacity" values="0.8;0.2;0.8" dur="1.7s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="332" cy="138" r="3" fill="#FF6633" opacity=".8">
+          <animate attributeName="opacity" values="0.8;0.2;0.8" dur="1.7s" begin="0.5s" repeatCount="indefinite"/>
+        </circle>
+        <!-- Impulstriebwerke -->
+        <rect x="195" y="165" width="30" height="8" rx="3" fill="#FF6633" opacity=".6">
+          <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite"/>
+        </rect>
+      </svg>
+      <div class="hull-id">NCC · 1701 · D &nbsp; GALAXY CLASS</div>
+    </div>
+
+```
+<!-- Datenfelder links und rechts der Enterprise -->
+<div style="position:absolute;left:0;top:20px;display:flex;flex-direction:column;gap:6px">
+  <div style="font-size:9px;color:var(--lcars-violet);letter-spacing:2px;font-weight:700">WARP&nbsp;CORE</div>
+  <div style="font-size:20px;color:var(--lcars-gold);letter-spacing:1px;font-weight:900">9.6</div>
+  <div style="font-size:9px;color:var(--lcars-orange);letter-spacing:1px">NOMINAL</div>
+  <div style="margin-top:12px;font-size:9px;color:var(--lcars-violet);letter-spacing:2px;font-weight:700">SHIELDS</div>
+  <div style="font-size:20px;color:var(--lcars-lilac);letter-spacing:1px;font-weight:900">100%</div>
+  <div style="font-size:9px;color:var(--lcars-gold);letter-spacing:1px">FULL</div>
+</div>
+<div style="position:absolute;right:0;top:20px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;text-align:right">
+  <div style="font-size:9px;color:var(--lcars-gold);letter-spacing:2px;font-weight:700">IMPULSE</div>
+  <div style="font-size:20px;color:var(--lcars-orange);letter-spacing:1px;font-weight:900">0.25c</div>
+  <div style="font-size:9px;color:var(--lcars-violet);letter-spacing:1px">QUARTER</div>
+  <div style="margin-top:12px;font-size:9px;color:var(--lcars-gold);letter-spacing:2px;font-weight:700">HEADING</div>
+  <div style="font-size:20px;color:var(--lcars-tan);letter-spacing:1px;font-weight:900">270°</div>
+  <div style="font-size:9px;color:var(--lcars-orange);letter-spacing:1px">MARK 015</div>
+</div>
+```
+
+  </div>
+
+  <!-- Systempanel -->
+
+  <div class="sys-panel">
+    <div class="sys-block">
+      <div class="sys-name">Antrieb</div>
+      <div class="sys-bar-wrap">
+        <div class="sys-bar bar-orange"></div>
+        <div class="sys-bar bar-orange" style="width:80%"></div>
+      </div>
+      <div class="sys-val">92%</div>
+    </div>
+    <div class="sys-block">
+      <div class="sys-name">Deflector</div>
+      <div class="sys-bar-wrap">
+        <div class="sys-bar bar-gold"></div>
+        <div class="sys-bar bar-gold" style="width:70%"></div>
+      </div>
+      <div class="sys-val">78%</div>
+    </div>
+    <div class="sys-block">
+      <div class="sys-name">Computer</div>
+      <div class="sys-bar-wrap">
+        <div class="sys-bar bar-violet"></div>
+        <div class="sys-bar bar-violet" style="width:90%"></div>
+      </div>
+      <div class="sys-val">65%</div>
+    </div>
+    <div class="sys-block">
+      <div class="sys-name">Transporter</div>
+      <div class="sys-bar-wrap">
+        <div class="sys-bar bar-lilac"></div>
+        <div class="sys-bar bar-lilac" style="width:75%"></div>
+      </div>
+      <div class="sys-val">88%</div>
+    </div>
+    <div class="sys-block">
+      <div class="sys-name">Lebenserhalt</div>
+      <div class="sys-bar-wrap">
+        <div class="sys-bar bar-peach"></div>
+        <div class="sys-bar bar-peach" style="width:60%"></div>
+      </div>
+      <div class="sys-val">100%</div>
+    </div>
+  </div>
+
+</div><!-- end main-area -->
+
+<script>
+  // Stardate berechnen (annähernde TNG-Formel)
+  function getStardate() {
+    const base = new Date('1987-09-26');
+    const now = new Date();
+    const diff = (now - base) / (1000*60*60*24*365.25);
+    return (41000 + diff * 1000).toFixed(1);
+  }
+  document.getElementById('stardate').textContent = getStardate();
+
+  // Sterne generieren
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() < 0.8 ? 1 : 2;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      --dur:${2+Math.random()*4}s;
+      --op1:${0.5+Math.random()*0.5};
+      --op2:${0.1+Math.random()*0.3};
+    `;
+    starsEl.appendChild(s);
+  }
+</script>
+
+</body>
+</html>
